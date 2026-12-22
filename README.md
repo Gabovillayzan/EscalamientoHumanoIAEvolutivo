@@ -49,11 +49,11 @@ Además es barato de ejecutar: unos 70 segundos por corrida en un núcleo de CPU
 
 ### Qué hay publicado
 
-Los algoritmos evolutivos están bien establecidos para el costo de infraestructura, por ejemplo para asignar servicios en la nube a máquinas [6]. Bajo la etiqueta FinOps son mucho menos comunes. El 22 de diciembre de 2026 buscamos en títulos y resúmenes de OpenAlex, un índice abierto de investigación. Unos 600 trabajos mencionan FinOps. Solo nueve de ellos coincidían además con *evolutionary*, *genetic*, *NSGA-II* o *bio-inspired*. Tras leer títulos y resúmenes, cinco eran pertinentes, y los cinco tratan de infraestructura en la nube. Uno de ellos usa NSGA-II solo como referencia y reporta un método especializado mucho más rápido [7].
+Los algoritmos evolutivos están bien establecidos para problemas de optimización de costos de infraestructura, por ejemplo para asignar servicios en la nube a máquinas virtuales [6]. Bajo la etiqueta FinOps son mucho menos comunes. El 22 de diciembre de 2026 buscamos en títulos y resúmenes de OpenAlex, un índice abierto de investigación. Unos 600 trabajos mencionan FinOps. Solo nueve de ellos coincidían además con *evolutionary*, *genetic*, *NSGA-II* o *bio-inspired*. Tras leer títulos y resúmenes, cinco eran pertinentes, y los cinco tratan de infraestructura en la nube. Uno de ellos usa NSGA-II solo como referencia y reporta un método especializado mucho más rápido [7].
 
 Los estudios más cercanos vienen de otros campos. NSGA-II se ha usado para ajustar umbrales que reparten consultas entre modelos de lenguaje [8] y para optimizar los traspasos entre personas y recursos de un proceso de negocio [9]. Montanari y coautores controlan una cola de IA y humanos con aprendizaje en línea, sin evolución [10].
 
-No encontramos un estudio que use un algoritmo evolutivo para decidir cuándo un agente de IA debe pasarle el caso a una persona y que además cuente los errores no detectados. Fue una búsqueda rápida en un índice, más búsquedas web, no una revisión sistemática. Por eso lo presentamos como un espacio que vale la pena explorar y no como prueba de ser los primeros.
+No encontramos un estudio que use un algoritmo evolutivo para decidir cuándo un agente de IA debe pasarle el caso a una persona y que además cuente los errores no detectados. Fue una búsqueda rápida en un índice, más búsquedas web, no una revisión sistemática. Por eso lo presentamos como un espacio que vale la pena explorar.
 
 ## La mesa de ayuda simulada
 
