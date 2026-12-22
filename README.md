@@ -255,7 +255,7 @@ El simulador, el experimento y los resultados están en la carpeta [`codigo/`](c
 1. Alves, J. V., Leitão, D., Jesus, S., et al. (2024). [Cost-sensitive learning to defer to multiple experts with workload constraints](https://arxiv.org/abs/2403.06906). *Transactions on Machine Learning Research*.
 2. Lykouris, T., and Weng, W. (2025). [Learning to defer in congested systems: The AI-human interplay](https://arxiv.org/abs/2402.12237v4). arXiv:2402.12237v4.
 3. Saketos, V., Réveillard, W., Proutière, A., Dalleiger, S., and Xiao, M. (2026). [To defer or not to defer? Online learning with LLMs and congested experts](https://arxiv.org/abs/2610.15128). arXiv:2610.15128.
-4. eesel AI (n.d.). [A practical guide to setting confidence thresholds for AI responses](https://eesel.ai/blog/setting-confidence-thresholds-for-ai-responses). Vendor guide.
+4. Pangan, K. (2025). [A practical guide to setting confidence thresholds for AI responses](https://eesel.ai/blog/setting-confidence-thresholds-for-ai-responses). eesel AI, vendor guide.
 5. Rezvanjoo, H. (2026). [The threshold is a price, not a percentage](https://towardsdatascience.com/the-threshold-is-a-price-not-a-percentage/). *Towards Data Science*.
 6. Tan, B., Ma, H., and Mei, Y. (2017). [A NSGA-II-based approach for service resource allocation in cloud](https://homepages.ecs.vuw.ac.nz/foswiki/pub/Users/HMa/ProjectResourses/tan-cec2017.pdf). IEEE.
 7. Cho, C.-H. (2026). [FinOps-aware budget-constrained optimization for cloud resource management](https://doi.org/10.3390/app16073302). *Applied Sciences*, 16(7), 3302.
@@ -545,7 +545,7 @@ The simulator, the experiment and the result files are in the [`codigo/`](codigo
 1. Alves, J. V., Leitão, D., Jesus, S., et al. (2024). [Cost-sensitive learning to defer to multiple experts with workload constraints](https://arxiv.org/abs/2403.06906). *Transactions on Machine Learning Research*.
 2. Lykouris, T., and Weng, W. (2025). [Learning to defer in congested systems: The AI-human interplay](https://arxiv.org/abs/2402.12237v4). arXiv:2402.12237v4.
 3. Saketos, V., Réveillard, W., Proutière, A., Dalleiger, S., and Xiao, M. (2026). [To defer or not to defer? Online learning with LLMs and congested experts](https://arxiv.org/abs/2610.15128). arXiv:2610.15128.
-4. eesel AI (n.d.). [A practical guide to setting confidence thresholds for AI responses](https://eesel.ai/blog/setting-confidence-thresholds-for-ai-responses). Vendor guide.
+4. Pangan, K. (2025). [A practical guide to setting confidence thresholds for AI responses](https://eesel.ai/blog/setting-confidence-thresholds-for-ai-responses). eesel AI, vendor guide.
 5. Rezvanjoo, H. (2026). [The threshold is a price, not a percentage](https://towardsdatascience.com/the-threshold-is-a-price-not-a-percentage/). *Towards Data Science*.
 6. Tan, B., Ma, H., and Mei, Y. (2017). [A NSGA-II-based approach for service resource allocation in cloud](https://homepages.ecs.vuw.ac.nz/foswiki/pub/Users/HMa/ProjectResourses/tan-cec2017.pdf). IEEE.
 7. Cho, C.-H. (2026). [FinOps-aware budget-constrained optimization for cloud resource management](https://doi.org/10.3390/app16073302). *Applied Sciences*, 16(7), 3302.
