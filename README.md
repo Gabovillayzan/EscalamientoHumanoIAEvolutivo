@@ -56,7 +56,7 @@ Cada regla tiene tres ajustes por severidad, nueve números en total:
 Cuando llega el ticket *i* de severidad *s*, el agente lo intenta solo si su puntaje alcanza el umbral efectivo:
 
 $$
-\theta^{\mathrm{ef}} = \mathrm{clip}(\theta_s + \alpha_s \, \rho, \; 0.40, \; 0.99)
+\theta^{\mathrm{ef}} = \mathrm{clip}(\theta_s + \alpha_s \rho, 0.40, 0.99)
 $$
 
 donde ρ va de 0 (nadie espera) a 1 (12 o más tickets en espera).
@@ -66,11 +66,11 @@ donde ρ va de 0 (nadie espera) a 1 (12 o más tickets en espera).
 Minimizamos dos objetivos a la vez. El primero es el costo promedio por ticket: intentos de IA (*n*), trabajo humano (*y*) y multas cuando el tiempo de resolución *W* supera el plazo τ. El segundo es el riesgo, el promedio de errores silenciosos (*e*) ponderado por el daño *w* de cada severidad:
 
 $$
-f_1 = \frac{1}{N} \sum_{i=1}^{N} \left( 0.5 \, n_i + 6 \, y_i + P_{s_i} \, \mathbf{1}[W_i > \tau_{s_i}] \right)
+f_1 = \frac{1}{N} \sum_{i=1}^{N} \left( 0.5 n_i + 6 y_i + P_{s_i} \mathbf{1}[W_i > \tau_{s_i}] \right)
 $$
 
 $$
-f_2 = \frac{1}{N} \sum_{i=1}^{N} w_{s_i} \, e_i
+f_2 = \frac{1}{N} \sum_{i=1}^{N} w_{s_i} e_i
 $$
 
 Una regla es válida solo si al menos 95% de los tickets críticos se cierra dentro de su plazo.
@@ -271,7 +271,7 @@ Each rule has three settings per severity level, nine numbers in total:
 When ticket *i* of severity *s* arrives, the agent tries only if its score reaches the effective threshold:
 
 $$
-\theta^{\mathrm{eff}} = \mathrm{clip}(\theta_s + \alpha_s \, \rho, \; 0.40, \; 0.99)
+\theta^{\mathrm{eff}} = \mathrm{clip}(\theta_s + \alpha_s \rho, 0.40, 0.99)
 $$
 
 where ρ goes from 0 (nobody waiting) to 1 (12 or more tickets waiting).
@@ -281,11 +281,11 @@ where ρ goes from 0 (nobody waiting) to 1 (12 or more tickets waiting).
 We minimize two objectives at the same time. The first is the average cost per ticket: AI attempts (*n*), human work (*y*) and penalties when the resolution time *W* exceeds the service level τ. The second is risk, the average of silent errors (*e*) weighted by the harm *w* of each severity:
 
 $$
-f_1 = \frac{1}{N} \sum_{i=1}^{N} \left( 0.5 \, n_i + 6 \, y_i + P_{s_i} \, \mathbf{1}[W_i > \tau_{s_i}] \right)
+f_1 = \frac{1}{N} \sum_{i=1}^{N} \left( 0.5 n_i + 6 y_i + P_{s_i} \mathbf{1}[W_i > \tau_{s_i}] \right)
 $$
 
 $$
-f_2 = \frac{1}{N} \sum_{i=1}^{N} w_{s_i} \, e_i
+f_2 = \frac{1}{N} \sum_{i=1}^{N} w_{s_i} e_i
 $$
 
 A rule is valid only if at least 95% of critical tickets are closed within their service level.
