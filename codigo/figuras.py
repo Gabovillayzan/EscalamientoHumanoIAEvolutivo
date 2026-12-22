@@ -58,7 +58,7 @@ TX = {"es": dict(
     robt="Cambio del costo frente a la regla experta", rob=("Escenario base", "Costo humano a la mitad", "Costo humano al doble", "Se detecta 40% de los errores", "Se detecta 80% de los errores", "IA con doble sobreconfianza", "Pesos de error más parejos", "Demanda 20% menor", "Demanda 20% mayor"),
     robr="riesgo mayor que la experta", loop=(("Generar", "60 reglas|candidatas"), ("Simular", "costo y riesgo|de cada una"), ("Seleccionar", "los mejores|equilibrios"), ("Combinar", "cruce y|mutación")), rep="50 generaciones, 3.000 evaluaciones por corrida",
     px="Costo por ticket (unidades simuladas)", py="Riesgo ponderado", pg="Mejores umbrales únicos", pc="Selección a riesgo controlado", mej="mejor",
-    hx="Tamaño de población", hy="Hipervolumen (más alto es mejor)", hg="umbral único"),
+    hx="Tamaño de población", hy="Hipervolumen (más alto es mejor)", hg="umbral único", bx="Reglas simuladas", be="NSGA-II", ba="Búsqueda aleatoria", bg="Grilla por severidad"),
  "en": dict(
     sev=("Critical", "Medium", "Low"), regla="Escalation|rule", ia="AI agent", ias="tries to resolve", pe="6 specialists", pes="shared queue",
     si="above threshold", no="below threshold", fallo="fails, no tries left", tick="20 tickets per hour",
@@ -69,7 +69,7 @@ TX = {"es": dict(
     robt="Change in cost against the expert rule", rob=("Base scenario", "Human cost halved", "Human cost doubled", "40% of errors detected", "80% of errors detected", "AI twice as overconfident", "Flatter error weights", "Demand 20% lower", "Demand 20% higher"),
     robr="higher risk than the expert rule", loop=(("Generate", "60 candidate|rules"), ("Simulate", "cost and risk|of each one"), ("Select", "the best|trade-offs"), ("Combine", "crossover and|mutation")), rep="50 generations, 3,000 evaluations per run",
     px="Cost per ticket (simulated units)", py="Weighted risk", pg="Best single thresholds", pc="Risk-controlled selection", mej="better",
-    hx="Population size", hy="Hypervolume (higher is better)", hg="single threshold")}
+    hx="Population size", hy="Hypervolume (higher is better)", hg="single threshold", bx="Rules simulated", be="NSGA-II", ba="Random search", bg="Grid by severity")}
 
 # ---------- figuras (lienzo de 1060 de ancho, márgenes de 80) ----------
 def f_ruta(g, y=0):
@@ -169,10 +169,21 @@ def f_hv(g, y=0):
         m = sum(q)/15; b += P(f"M{x-48} {Y(m):.1f}H{x+48}", INK, 5, False) + T(x+58, Y(m)+9, num(m, 3, g), 26, 700) + T(x, y+398, str(p), 28, 600, INK, "middle")
     return b + T(80, y-14, t["hy"], 26, 600, MUT) + T(580, y+440, t["hx"], 26, 600, MUT, "middle")
 
+def f_bus(g, y=0):
+    t = TX[g]; d = rd("robustez/comparacion_busquedas.csv"); q = d.groupby(["metodo", "evaluaciones"]).hv.mean(); b = ""
+    X = lambda v: 180+v/3000*560; Y = lambda v: y+340-(v-.81)/.04*320
+    for v in (.81, .82, .83, .84, .85): b += P(f"M180 {Y(v):.0f}H760", LINE, 1.5, False) + T(166, Y(v)+9, num(v, 2, g), 24, 400, MUT, "end")
+    for v in (300, 600, 1200, 3000): b += T(X(v), y+380, f"{v:,}".replace(",", "." if g == "es" else ","), 24, 400, MUT, "middle")
+    for m, c, n, dy in (("NSGA-II (60)", REG, t["be"], -8), ("Aleatoria", EXP, t["ba"], 24)):
+        e = q[m]; b += P("M" + "L".join(f"{X(k):.1f} {Y(v):.1f}" for k, v in e.items()), c, 5, False)
+        b += "".join(f'<circle cx="{X(k):.1f}" cy="{Y(v):.1f}" r="9" fill="{c}" stroke="#fff" stroke-width="2"/>' for k, v in e.items()) + T(X(3000)+24, Y(e[3000])+9+dy, n, 25, 700, c)
+    v = q["Grilla"][3000]; b += R(X(3000)-9, Y(v)-9, 18, 18, INK, 3) + T(X(3000)+24, Y(v)+7, t["bg"], 25, 700)
+    return b + T(80, y-14, t["hy"], 26, 600, MUT) + T(470, y+422, t["bx"], 26, 600, MUT, "middle")
+
 FIG = {"fig1_routing": (430, lambda g: f_ruta(g, 15)), "fig2_search": (330, lambda g: f_loop(g, 10)),
        "fig3_tradeoff": (640, lambda g: f_pareto(g, 45)), "fig4_thresholds": (490, lambda g: f_umbral(g, 50)),
        "fig5_silent_errors": (560, lambda g: leyenda(g, 40) + f_err(g, 80, 165)), "fig6_levers": (440, lambda g: f_pal(g, 10)),
-       "fig7_robustness": (680, lambda g: T(80, 36, TX[g]["robt"], 28, 700) + f_rob(g, 60)), "fig8_population": (510, lambda g: f_hv(g, 50))}
+       "fig7_robustness": (680, lambda g: T(80, 36, TX[g]["robt"], 28, 700) + f_rob(g, 60)), "fig8_population": (510, lambda g: f_hv(g, 50)), "fig9_search_methods": (490, lambda g: f_bus(g, 50))}
 
 DEF = '<defs><marker id="m" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="11" refY="8" orient="auto"><path d="M0 0L14 8L0 16Z" fill="context-stroke"/></marker></defs>'
 def chrome(*a):
@@ -191,11 +202,11 @@ def nota(y, s, h=None, c=REG):
     return R(80, y, 900, h, CARD, 10, LINE) + R(80, y, 8, h, c, 0) + T(116, y+52, s, 31, 400)
 def carrusel():
     g = "es"; S = []; t = TX[g]
-    c = R(80, 90, 480, 56, "none", 28, "#5eead4", 2) + T(320, 127, "SIMULACIÓN · GOBIERNO DE IA", 25, 700, "#5eead4", "middle")
+    c = R(80, 90, 480, 56, "none", 28, "#5eead4", 2) + T(320, 127, "GOBIERNO DE IA · FINOPS", 25, 700, "#5eead4", "middle")
     c += T(80, 260, "¿Cuándo debe la IA|pasarle el caso|a una persona?", 88, 700, "#fff", lh=1.14)
     c += T(80, 585, "Una regla por severidad bajó 19% el costo|por ticket en nuestra simulación.", 41, 500, "#cbd5e1")
     c += chip(90, 790, 2.1, "#60a5fa") + per(760, 790, 2.1, "#fb923c") + doc(465, 825, 1.3, "#0b1f3a") + P("M330 890H452", "#fff", 5) + P("M606 890H740", "#fff", 5) + T(195, 1050, "IA", 34, 700, "#fff", "middle") + T(865, 1050, "Persona", 34, 700, "#fff", "middle")
-    S.append((1, c + T(80, 1190, "Gabriel Villayzán · Adolfo Molina · Bastian Campos", 30, 600, "#fff") + T(80, 1235, "Magíster en IA, Universidad Adolfo Ibáñez", 28, 400, "#cbd5e1")))
+    S.append((1, c + T(80, 1210, "Reglas encontradas con un algoritmo evolutivo", 32, 600, "#5eead4")))
     b = cab("El problema", "Un solo umbral trata|igual lo que no es igual")
     for x, h, q, k in ((80, "Contraseña|olvidada", "Un error molesta", LINE), (550, "Sistema crítico|caído", "Un error cuesta caro", PER)):
         b += R(x, 390, 430, 330, CARD, 16, k, 3) + doc(x+30, 420, .9) + T(x+30, 580, h, 42, 700, lh=1.15) + T(x+30, 685, q, 31, 400, MUT) + P(f"M{x+215} 720V806", MUT, 4)
@@ -207,6 +218,11 @@ def carrusel():
     b += R(80, 760, 900, 350, PERT, 16) + T(120, 830, "Derivar demasiado", 44, 700)
     for i in range(6): b += doc(120+i*108, 870, 1.0)
     S.append((0, b + P("M768 920H820", PER) + per(836, 868, 1.05) + T(120, 1030, "Se forma cola, se vencen los plazos|y sube el costo.", 33) + T(80, 1175, "Dibujo ilustrativo, no a escala.", 26, 400, MUT)))
+    b = cab("Qué cambia", "De un número fijado a|mano a una curva") + R(560, 350, 420, 640, REGT, 16)
+    b += T(80, 415, "Umbral manual", 36, 700, EXP) + T(590, 415, "Reglas evolutivas", 36, 700, REG)
+    for i, (h, u, v) in enumerate((("Cómo se fija", "Juicio, guías o|prueba y error", "3.000 reglas|simuladas por corrida"), ("Qué considera", "La confianza|del modelo", "Severidad, cola,|reintentos y plazos"), ("Qué entrega", "Un número", "Una curva de costo|y riesgo para elegir"))):
+        yy = 470+i*175; b += P(f"M80 {yy}H980", LINE, 2, False) + T(80, yy+42, h, 26, 600, MUT) + T(80, yy+90, u, 34) + T(590, yy+90, v, 34, 600)
+    S.append((0, b + nota(1050, "Derivar según el riesgo no es nuevo. Lo distinto es|buscar la regla completa y ver qué cuesta cada opción.")))
     b = cab("El experimento", "Simulamos una mesa de|ayuda completa") + G(0, 365, 1, f_ruta(g))
     b += T(80, 850, "La IA se equivoca y confía de más en sí misma.", 35, 600) + T(80, 900, "El usuario detecta 60% de sus errores.", 35, 600)
     S.append((0, b + nota(1010, "Datos sintéticos. Los supuestos (costos, plazos,|errores) son nuestros, no de una empresa real.")))
@@ -215,14 +231,16 @@ def carrusel():
     for i, s in enumerate(("Confianza mínima para intentar", "Ajuste cuando crece la cola humana", "Número máximo de intentos")):
         b += R(80, 800+i*82, 58, 58, REG, 29) + T(109, 841+i*82, str(i+1), 32, 700, "#fff", "middle") + T(162, 841+i*82, s, 34)
     S.append((0, b + nota(1070, "NSGA-II minimiza costo y riesgo a la vez, y exige|95% de los tickets críticos dentro del plazo.")))
+    b = cab("Por qué evolutivo", "¿Por qué no bastaba|una fórmula?")
+    for i, (h, q) in enumerate((("Dos metas que chocan", "Bajar el costo puede subir el riesgo. Se|necesitan varias respuestas, no una."), ("Las colas no caben en una fórmula", "Cada regla cambia la espera y las multas.|Hay que simularla para saber."), ("Aprende de lo que ya probó", "Con 1.200 reglas igualó la curva que la|búsqueda al azar logró con 3.000."))):
+        b += R(80, 350+i*220, 900, 196, CARD, 14, LINE) + T(116, 478+i*220, str(i+1), 76, 700, REG) + T(200, 412+i*220, h, 36, 700) + T(200, 464+i*220, q, 32, 400, MUT)
+    S.append((0, b + nota(1035, "Seamos justos: la mayor parte de la mejora viene de|separar por severidad. El algoritmo suma una ventaja|moderada y lo hace con menos simulaciones.")))
     b = cab("El resultado", "19% menos costo,|sin subir el riesgo") + T(80, 365, "Costo simulado por ticket: IA, personas y multas", 32, 400, MUT) + f_costo(g, 425, 150)
     S.append((0, b + nota(930, "Promedio de 15 corridas, medido en 30 escenarios|nuevos. Riesgo: errores silenciosos ponderados por|severidad. No es un pronóstico de ahorro.") + T(80, 1190, "Regla experta: umbral 0,80 que baja cuando crece la cola.", 28, 400, MUT)))
     b = cab("La regla aprendida", "Más exigente donde un|error hace más daño") + T(80, 365, t["umb"], 32, 400, MUT) + f_umbral(g, 460, 170) + T(80, 1055, t["rango"], 28, 400, MUT)
     S.append((0, b + nota(1100, "El puntaje es sintético: 0,94 no significa|94% de aciertos.")))
     b = cab("El intercambio", "10 veces menos errores|en lo crítico") + T(80, 365, t["errt"], 32, 400, MUT) + leyenda(g, 425) + f_err(g, 480, 180)
     S.append((0, b + nota(1040, "El total sube de 3,6 a 6,0 por cada 100 tickets:|la regla acepta más errores leves para evitar|los graves. Esa decisión es del negocio.", c=PER)))
-    b = cab("Qué aportó la mejora", "Umbrales y reintentos|bajaron el costo") + T(80, 355, t["costo"], 32, 400, MUT) + f_pal(g, 430, 125)
-    S.append((0, b + nota(970, "Los reintentos ahorran, pero gastan margen de|riesgo: pasa de 0,075 a 0,090. Reaccionar a la cola|no ayudó con demanda estable.")))
     b = cab("La prueba", "¿Y si nuestros supuestos|están mal?") + T(80, 365, t["robt"], 32, 400, MUT) + f_rob(g, 410, 66)
     S.append((0, b + nota(1085, "Con más demanda la mejora cae a la mitad,|y 3 de las 15 reglas salen más caras.", c=PER)))
     b = cab("Para tu comité de IA", "El umbral es una|decisión de negocio")
@@ -230,9 +248,9 @@ def carrusel():
         b += R(80, 370+i*200, 900, 172, CARD, 14, LINE) + T(120, 480+i*200, str(i+1), 76, 700, REG) + T(200, 445+i*200, h, 38, 700) + T(200, 498+i*200, s, 32, 400, MUT)
     S.append((0, b + T(80, 1050, "¿Quién decide hoy ese umbral en tu organización?", 35, 700) + T(80, 1120, "Código y artículo: enlaces en la publicación.", 31, 400, MUT)))
     c = R(80, 90, 230, 56, "none", 28, "#5eead4", 2) + T(195, 127, "IN ENGLISH", 25, 700, "#5eead4", "middle") + T(80, 250, "When should AI hand|the case to a person?", 74, 700, "#fff", lh=1.16)
-    for i, (a_, s) in enumerate((("−19%", "simulated cost per ticket, with no|increase in severity-weighted risk"), ("10x", "fewer silent errors on critical tickets,|but more on low-severity ones"), ("0.94 / 0.79 / 0.46", "minimum confidence score for critical,|medium and low severity"))):
+    for i, (a_, s) in enumerate((("−19%", "simulated cost per ticket with evolved rules,|no increase in severity-weighted risk"), ("10x", "fewer silent errors on critical tickets,|but more on low-severity ones"), ("0.94 / 0.79 / 0.46", "minimum confidence score for critical,|medium and low severity"))):
         c += T(80, 480+i*205, a_, 66, 700, "#5eead4") + T(80, 535+i*205, s, 34, 400, "#fff")
-    S.append((1, c + T(80, 1120, "Synthetic data. Not a savings forecast.", 30, 600, "#cbd5e1") + T(80, 1190, "Gabriel Villayzán · Adolfo Molina · Bastian Campos", 30, 600, "#fff") + T(80, 1235, "MSc in AI, Universidad Adolfo Ibáñez", 28, 400, "#cbd5e1")))
+    S.append((1, c + T(80, 1120, "Synthetic data. Not a savings forecast.", 30, 600, "#cbd5e1") + T(80, 1225, "G. Villayzán, A. Molina, B. Campos · MSc in AI, UAI", 24, 400, "#94a3b8")))
     n = len(S); h = "".join(f'<svg viewBox="0 0 1060 1325" width="1080" height="1350" style="display:block;break-after:{"auto" if i == n-1 else "page"}">{DEF}<rect width="1060" height="1330" fill="{NAVY if k else BG}"/>{b}{T(980, 1280, f"{i+1}/{n}", 26, 600, "#cbd5e1" if k else MUT, "end")}</svg>' for i, (k, b) in enumerate(S))
     p = os.path.abspath(os.path.join(OUT, "c.html")); raw = p.replace("c.html", "raw.pdf")
     open(p, "w").write(f'<!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>¿Cuándo debe la IA pasarle el caso a una persona?</title><style>@page{{size:1080px 1350px;margin:0}}body{{margin:0;font-family:Inter;-webkit-print-color-adjust:exact}}</style>{h}')
