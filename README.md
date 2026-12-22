@@ -17,17 +17,13 @@ Un agente de IA atiende la primera línea de una mesa de ayuda (helpdesk). En ca
 - **Qué aporta el algoritmo evolutivo.** Con el mismo presupuesto superó a una búsqueda aleatoria y a una grilla manual, aunque por un margen moderado. La mayor parte de la mejora viene de tratar distinto a cada severidad.
 - **Qué límites tiene.** Todos los datos son sintéticos, y si la demanda crece 20% la mejora cae a la mitad. Sirve para entender qué forma tiene una buena regla. No es un pronóstico de ahorro.
 
-## Por qué miré este problema
+## Por qué este problema
 
-*Por Gabriel Villayzán*
-
-Por mi perfil estoy enfocado en temas de gobierno, gestión de plataformas, y gestión y optimización de la capacidad. Es aquí donde, viendo temas de FinOps y como parte del curso de Sistemas Bioinspirados, nos pidieron un trabajo y yo decidí investigar en esta área para aplicarlo directamente a mi trabajo. Sé que tiene limitantes, pero al no encontrar mucha literatura científica al respecto encontré un buen nicho que vale la pena explorar.
+Este trabajo nace de temas de gobierno, gestión de plataformas, y gestión y optimización de la capacidad. Es aquí donde, viendo temas de FinOps y como parte del curso de Sistemas Bioinspirados, decidimos investigar en esta área para poder aplicarlo directamente al trabajo del día a día. Sabemos que tiene limitantes, y las detallamos al final, pero al no encontrar mucha literatura científica al respecto vimos un buen nicho que vale la pena explorar.
 
 ## El problema: dos formas de equivocarse
 
-*Por Gabriel Villayzán*
-
-Cuando se deriva (escala) muy pocas veces a un humano, puede darse que algunos problemas no se lleguen a identificar, los llamados "errores silenciosos". Mientras que si se escala mucho a los especialistas humanos, podemos saturarlos y crear un cuello de botella, y llegar a incumplimientos, alargar plazos, etc. Lo que se busca es un equilibrio.
+Cuando se deriva (escala) muy pocas veces a un humano, puede darse que algunos problemas no se lleguen a identificar, los llamados *errores silenciosos*: la IA cierra el ticket con una mala respuesta y nadie lo reporta. Mientras que si se escala mucho a los especialistas humanos, podemos saturarlos y crear un cuello de botella, y llegar a incumplimientos, alargar plazos, etc. Lo que se busca es un equilibrio.
 
 ### Un ejemplo ilustrativo
 
@@ -63,13 +59,9 @@ Algunas guías prácticas sugieren rangos de confianza según el tipo de tema [4
 
 Además es barato de ejecutar: unos 70 segundos por corrida en un núcleo de CPU, sin GPU y sin llamadas a un modelo de lenguaje.
 
-## Qué me sorprendió
+## Qué hay publicado
 
-*Por Gabriel Villayzán*
-
-Me sorprendió que no haya mucha literatura científica al respecto y eso me motivó. Luego vinieron los comentarios positivos del profesor sobre el trabajo, porque la exploración de este algoritmo evolutivo para aplicarlo a FinOps, explícitamente el tema de escalamiento de IA a un humano, no está muy explorada. Lo validé con varias herramientas (Perplexity, Gemini, Claude), encontrando que sí es un buen tema que vale la pena explorar.
-
-### Qué muestra una búsqueda rápida
+Nos sorprendió que no haya mucha literatura científica al respecto, y eso nos motivó. El uso de un algoritmo evolutivo para FinOps, explícitamente en el tema de escalamiento de IA a un humano, no está muy explorado. Lo validamos con varias herramientas (Perplexity, Gemini, Claude) y luego con una búsqueda propia, encontrando que sí es un buen tema que vale la pena explorar.
 
 Los algoritmos evolutivos están bien establecidos para problemas de optimización de costos de infraestructura, por ejemplo para asignar servicios en la nube a máquinas virtuales [6]. Bajo el nombre de FinOps aparecen mucho menos. El 22 de diciembre de 2026 buscamos en títulos y resúmenes de OpenAlex, un índice abierto de investigación:
 
@@ -193,13 +185,9 @@ Hay que tener cuidado con estos números, ya que son puntos de corte sobre un pu
 
 Los errores silenciosos en tickets críticos bajan de 0,41 a 0,04 por cada 100 tickets. En los de severidad baja suben de 2,0 a 4,7. En total, pasan de 3,6 a 6,0.
 
-¿Aceptaría este cambio? Esta es mi posición:
+¿Conviene aceptar este cambio? Solo porque baja el costo, no, porque estamos subiendo la cantidad de errores. Aceptaríamos la reducción de costos si al menos se mantiene el riesgo, aunque es mejor si disminuye.
 
-> No aceptaría una reducción de costos solo porque baja el costo, porque estoy subiendo la cantidad de errores. La aceptaría si al menos se mantiene el riesgo, aunque es mejor si disminuye.
->
-> *Gabriel Villayzán*
-
-Entonces, ¿se mantiene el riesgo? En nuestro caso base, sí. El riesgo ponderado baja de 0,097 a 0,089, porque los errores que se agregan son de poco daño y los que se evitan son los más graves. Pero esto depende de cuánto pesa cada error. Con pesos más parejos (5, 2 y 1 en lugar de 10, 3 y 1), el riesgo de estas mismas reglas queda 16% por encima del de la regla experta, y ya no cumplirían esta condición. Por eso, antes de usar una regla así, el negocio tiene que definir cuánto daño hace cada tipo de error.
+Entonces, ¿se mantiene el riesgo? En nuestro caso base, sí, e incluso disminuye. El riesgo ponderado baja de 0,097 a 0,089, porque los errores que se agregan son de poco daño y los que se evitan son los más graves. Pero esto depende de cuánto pesa cada error. Con pesos más parejos (5, 2 y 1 en lugar de 10, 3 y 1), el riesgo de estas mismas reglas queda 16% por encima del de la regla experta, y ya no cumplirían esta condición. Por eso, antes de usar una regla así, el negocio tiene que definir cuánto daño hace cada tipo de error.
 
 ### Qué ajustes ayudaron
 
@@ -267,19 +255,15 @@ La ventaja del algoritmo evolutivo es moderada y está en dos puntos. Primero, o
 
 **Por qué aquí dice 22% y arriba 19%.** En esta comparación cada método conserva todas las buenas reglas que probó. En el experimento principal, NSGA-II conserva solo su población final de 60. Mantenemos 19% como cifra principal porque es el resultado del diseño original.
 
-## Qué le diría a un gerente
+## Qué le diríamos a un gerente
 
-*Por Gabriel Villayzán*
-
-Le diría que puede explorar y aplicar este enfoque, y que quizás no lo haga cambiar su rutina en producción, pero sí puede darle insights importantes sobre su carga actual, y que puede ayudar con la planificación a largo plazo (FinOps) de su solución de IA (escalamiento humano).
-
-El dueño del umbral debe ser el responsable de la mesa de ayuda (helpdesk) o el experto de ese proceso, ya que será quien evaluará el riesgo y decidirá cambiarlo, con un monitoreo adecuado, revisión periódica y registro.
+Un gerente puede explorar y aplicar este enfoque. Quizás no lo haga cambiar su rutina en producción, pero sí puede darle insights importantes sobre su carga actual, y puede ayudar con la planificación a largo plazo (FinOps) de su solución de IA, en este caso el escalamiento humano.
 
 ### Qué llevaríamos a un comité de IA
 
 Estas recomendaciones son nuestra lectura de los resultados. La simulación no las demuestra.
 
-1. **Darle un dueño al umbral.** Moverlo cambia el costo y el riesgo. Es consistente con el marco de gestión de riesgos de IA del NIST, que pide roles claros, revisión periódica y monitoreo después del despliegue [13].
+1. **Darle un dueño al umbral.** Debe ser el responsable de la mesa de ayuda (helpdesk) o el experto de ese proceso, ya que será quien evaluará el riesgo y decidirá cambiarlo, con un monitoreo adecuado, revisión periódica y registro. Es consistente con el marco de gestión de riesgos de IA del NIST, que pide roles claros, revisión periódica y monitoreo después del despliegue [13].
 2. **Medir el costo por caso bien resuelto.** La FinOps Foundation recomienda seguir el costo por resultado exitoso en lugar de mirar solo los tokens [14]. Nuestra simulación mide el costo por ticket que ingresa, que es un primer paso.
 3. **Auditar lo que el agente cierra.** Un tablero basado en cierres y reclamos puede ocultar los errores silenciosos. Una muestra aleatoria por severidad, revisada por una persona, permite estimarlos.
 4. **Pedir la curva, no un número.** Así quienes responden por el riesgo pueden elegir un punto de equilibrio.
@@ -309,7 +293,7 @@ El simulador, el experimento y los resultados están en la carpeta [`codigo/`](c
 
 **Contribuciones.** Gabriel Villayzán colaboró en el desarrollo y la redacción del artículo. Adolfo Molina y Bastian Campos participaron en el proyecto de curso original.
 
-**Uso de IA.** Gabriel escribió los pasajes que llevan su nombre, con ajustes menores de un asistente de IA (Claude). El asistente redactó el resto del texto siguiendo su estilo, lo tradujo al inglés y apoyó en el código y las figuras. Los autores dirigieron el trabajo y son responsables del contenido.
+**Uso de IA.** Un asistente de IA (Claude) redactó la mayor parte de este texto a partir de las ideas, respuestas y decisiones de los autores, lo tradujo al inglés y apoyó en el código y las figuras. Los autores dirigieron el trabajo y son responsables del contenido.
 
 ## Referencias
 
@@ -368,17 +352,13 @@ An AI agent handles the first line of a help desk. For each ticket it has to dec
 
 Code, results and a Spanish version of this article are available on [GitHub](https://github.com/Gabovillayzan/escalamientoHumanoIAEvolutivo) under the MIT license.
 
-## Why I looked at this problem
+## Why this problem
 
-*By Gabriel Villayzán*
-
-Because of my profile, I am focused on governance, platform management, and capacity management and optimization. It was there, looking at FinOps topics and as part of the Bio-inspired Systems course, that we were asked for a project, and I decided to research this area to apply it directly to my work. I know it has limitations, but as I did not find much scientific literature about it, I found a good niche that is worth exploring.
+This work comes from topics of governance, platform management, and capacity management and optimization. It was there, looking at FinOps topics and as part of the Bio-inspired Systems course, that we decided to research this area so it could be applied directly to day-to-day work. We know it has limitations, and we detail them at the end, but as we did not find much scientific literature about it, we saw a good niche that is worth exploring.
 
 ## The problem: two ways to get it wrong
 
-*By Gabriel Villayzán*
-
-When we escalate to a human very few times, it can happen that some problems are never identified, the so-called "silent errors". But if we escalate a lot to the human specialists, we can saturate them and create a bottleneck, and end up with breaches, longer deadlines, etc. What we are looking for is a balance.
+When we escalate to a human very few times, it can happen that some problems are never identified, the so-called *silent errors*: the AI closes the ticket with a wrong answer and nobody reports it. But if we escalate a lot to the human specialists, we can saturate them and create a bottleneck, and end up with breaches, longer deadlines, etc. What we are looking for is a balance.
 
 ### An illustrative example
 
@@ -414,13 +394,9 @@ Some practical guides suggest confidence ranges by type of topic [4]. Another op
 
 It is also cheap to run: about 70 seconds per run on one CPU core, with no GPU and no calls to a language model.
 
-## What surprised me
+## What has been published
 
-*By Gabriel Villayzán*
-
-I was surprised that there is not much scientific literature about this, and that motivated me. Then came the positive comments from the professor about the work, because exploring this evolutionary algorithm to apply it to FinOps, explicitly the topic of escalation from AI to a human, is not very explored. I validated it with several tools (Perplexity, Gemini, Claude) and found that it is indeed a good topic that is worth exploring.
-
-### What a quick search shows
+We were surprised that there is not much scientific literature about this, and that motivated us. The use of an evolutionary algorithm for FinOps, explicitly for the escalation from AI to a human, is not very explored. We checked it with several tools (Perplexity, Gemini, Claude) and then with our own search, and found that it is indeed a good topic that is worth exploring.
 
 Evolutionary algorithms are well established for infrastructure cost optimization problems, for example to assign cloud services to virtual machines [6]. Under the FinOps name they appear much less. On December 22, 2026 we searched titles and abstracts in OpenAlex, an open index of research:
 
@@ -544,13 +520,9 @@ We have to be careful with these numbers, since they are cut-off points on a syn
 
 Silent errors on critical tickets fall from 0.41 to 0.04 per 100 tickets. On low-severity tickets they rise from 2.0 to 4.7. In total, they go from 3.6 to 6.0.
 
-Would I accept this change? This is my position:
+Is this change worth accepting? Not only because the cost goes down, since we are increasing the number of errors. We would accept the cost reduction if at least the risk stays the same, although it is better if it decreases.
 
-> I would not accept a cost reduction only because the cost goes down, because I am increasing the number of errors. I would accept it if at least the risk stays the same, although it is better if it decreases.
->
-> *Gabriel Villayzán*
-
-So, does the risk stay the same? In our base case, yes. Weighted risk falls from 0.097 to 0.089, because the errors that are added do little harm and the ones that are avoided are the most serious. But this depends on how much each error weighs. With flatter weights (5, 2 and 1 instead of 10, 3 and 1), the risk of these same rules ends up 16% above the expert rule, and they would no longer meet this condition. That is why, before using a rule like this, the business has to define how much harm each type of error does.
+So, does the risk stay the same? In our base case, yes, and it even decreases. Weighted risk falls from 0.097 to 0.089, because the errors that are added do little harm and the ones that are avoided are the most serious. But this depends on how much each error weighs. With flatter weights (5, 2 and 1 instead of 10, 3 and 1), the risk of these same rules ends up 16% above the expert rule, and they would no longer meet this condition. That is why, before using a rule like this, the business has to define how much harm each type of error does.
 
 ### Which settings helped
 
@@ -618,19 +590,15 @@ The advantage of the evolutionary algorithm is modest and shows up in two points
 
 **Why it says 22% here and 19% above.** In this comparison each method keeps every good rule it tried. In the main experiment, NSGA-II keeps only its final population of 60. We keep 19% as the main figure because it is the result of the original design.
 
-## What I would tell a manager
+## What we would tell a manager
 
-*By Gabriel Villayzán*
-
-I would tell them that they can explore and apply this approach, and that maybe it will not make them change their routine in production, but it can give them important insights about their current load, and it can help with the long-term planning (FinOps) of their AI solution (human escalation).
-
-The owner of the threshold should be the person responsible for the help desk or the expert in that process, since they will be the one who evaluates the risk and decides to change it, with adequate monitoring, periodic review and a record of changes.
+A manager can explore and apply this approach. Maybe it will not change their routine in production, but it can give them important insights about their current load, and it can help with the long-term planning (FinOps) of their AI solution, in this case human escalation.
 
 ### What we would take to an AI committee
 
 These recommendations are our reading of the results. The simulation does not prove them.
 
-1. **Give the threshold an owner.** Moving it changes the cost and the risk. This is consistent with the NIST AI Risk Management Framework, which asks for clear roles, periodic review and monitoring after deployment [13].
+1. **Give the threshold an owner.** It should be the person responsible for the help desk or the expert in that process, since they will evaluate the risk and decide to change it, with adequate monitoring, periodic review and a record of changes. This is consistent with the NIST AI Risk Management Framework, which asks for clear roles, periodic review and monitoring after deployment [13].
 2. **Measure the cost per correctly resolved case.** The FinOps Foundation recommends tracking cost per successful outcome instead of looking only at tokens [14]. Our simulation measures cost per incoming ticket, which is a first step.
 3. **Audit what the agent closes.** A dashboard based on closed tickets and complaints can hide silent errors. A random sample by severity, reviewed by a person, makes it possible to estimate them.
 4. **Ask for the curve, not for a number.** This way the people accountable for risk can choose a balance point.
@@ -660,7 +628,7 @@ The simulator, the experiment and the result files are in the [`codigo/`](codigo
 
 **Contributions.** Gabriel Villayzán contributed to the development and writing of the article. Adolfo Molina and Bastian Campos participated in the original course project.
 
-**Use of AI.** Gabriel wrote the passages that carry his name in Spanish, with minor edits by an AI assistant (Claude). The assistant drafted the rest of the text following his style, translated it into English and helped with the code and figures. The authors directed the work and are responsible for the content.
+**Use of AI.** An AI assistant (Claude) drafted most of this text from the authors' ideas, answers and decisions, translated it into English and helped with the code and figures. The authors directed the work and are responsible for the content.
 
 ## References
 
