@@ -246,7 +246,7 @@ El siguiente paso es repetir el ejercicio con datos reales de tickets y picos de
 
 El simulador, el experimento y los resultados están en la carpeta [`codigo/`](codigo/). Repetir las 15 corridas de referencia reprodujo exactamente los hipervolúmenes publicados.
 
-**Contribuciones.** Gabriel Villayzán concibió la idea y lideró el diseño, la implementación, el análisis y la redacción. Adolfo Molina y Bastian Campos contribuyeron al proyecto de curso del que se adapta este artículo.
+**Contribuciones.** Gabriel Villayzán colaboró en el desarrollo y la redacción del artículo. Adolfo Molina y Bastian Campos participaron en el proyecto de curso original.
 
 **Uso de IA.** Se usaron herramientas de IA como apoyo en el código, las figuras, la redacción y la edición. Los autores son responsables del contenido.
 
@@ -536,7 +536,7 @@ The next step is to repeat the exercise with real ticket data and bursts of dema
 
 The simulator, the experiment and the result files are in the [`codigo/`](codigo/) folder. Repeating the 15 reference runs reproduced the published hypervolumes exactly.
 
-**Contributions.** Gabriel Villayzán conceived the idea and led the design, implementation, analysis and writing. Adolfo Molina and Bastian Campos contributed to the course project from which this article is adapted.
+**Contributions.** Gabriel Villayzán contributed to the development and writing of the article. Adolfo Molina and Bastian Campos participated in the original course project.
 
 **Use of AI.** AI tools assisted with the code, figures, drafting and editing. The authors are responsible for the content.
 
